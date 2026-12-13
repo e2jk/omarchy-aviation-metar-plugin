@@ -5,8 +5,8 @@ Published on the [Omarchy plugin marketplace](https://plugins.omarchy.org/plugin
 A bar-widget plugin for [Omarchy](https://omarchy.org)'s Quickshell-based
 shell (Quattro and later) that shows **aviation** flight-category weather —
 **V**FR, **M**VFR, **I**FR, **L**IFR — for a list of airports you configure.
-It lives in the bar's center section by default, alongside the clock,
-weather, and the other status indicators. Click it for the full picture:
+It sits beside the clock (the bar's `centerEnd` section) by default,
+alongside the weather and other status indicators. Click it for the full picture:
 raw METAR and TAF for every configured station, with an API-provided
 METAR explanation available on hover (or as the primary METAR view).
 
@@ -272,7 +272,7 @@ symlinked straight into place:
 ```bash
 ln -s /path/to/omarchy-aviation-metar-plugin ~/.config/omarchy/plugins/metar-taf
 omarchy-shell shell rescanPlugins
-omarchy plugin enable metar-taf --section center
+omarchy plugin enable metar-taf --section centerEnd
 ```
 
 Saving a `.qml` file under `~/.config/omarchy/plugins/` (symlinks included)

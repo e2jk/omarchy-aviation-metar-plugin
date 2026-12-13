@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -942,7 +943,7 @@ Panel {
                 width: Style.space(22)
                 height: Style.space(22)
                 radius: Math.min(4, Style.cornerRadius)
-                color: refreshArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent"
+                color: refreshArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent"
                 anchors.verticalCenter: parent.verticalCenter
 
                 Text {
@@ -1039,7 +1040,7 @@ Panel {
                   width: Style.space(30)
                   height: Style.space(30)
                   radius: Math.min(6, Style.cornerRadius)
-                  color: Style.hoverFillFor(root.bar.foreground, Color.accent)
+                  color: Style.hoverFillFor(root.bar.foreground, Commons.Color.accent)
                   anchors.verticalCenter: parent.verticalCenter
 
                   Text {

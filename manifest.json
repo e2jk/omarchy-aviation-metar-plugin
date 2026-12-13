@@ -14,7 +14,7 @@
     "description": "Aviation flight-category letters for configured airports; click for full METAR/TAF detail",
     "category": "Info",
     "allowMultiple": true,
-    "defaultSection": "center",
+    "defaultSection": "centerEnd",
     "schema": [
       {
         "key": "airports",

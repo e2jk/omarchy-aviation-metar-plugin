@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -130,7 +131,7 @@ BarWidget {
       font.bold: root.justUpdatedIcaos[modelData.icao] === true
       renderType: Text.NativeRendering
       horizontalAlignment: Text.AlignHCenter
-      color: root.bar ? root.bar.barForeground : Color.foreground
+      color: root.bar ? root.bar.barForeground : Commons.Color.foreground
     }
   }
 
