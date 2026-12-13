@@ -1,11 +1,11 @@
 # Aviation Weather plugin: shared project context
 
-Last reviewed: 2026-11-12. Maintain this concise record of durable decisions and current state; verify release and working-tree state against Git when starting work.
+Last reviewed: 2026-12-13. Maintain this concise record of durable decisions and current state; verify release and working-tree state against Git when starting work.
 
 ## Release baseline
 
-- Published release: [v1.2.0](https://github.com/e2jk/omarchy-aviation-metar-plugin/releases/tag/v1.2.0), version-bump commit `0ef9d12217f8616217bd925f57984151af331db9`.
-- That release passed GitHub CI and 233 tests with 100% line, branch, and function coverage for `Model.js`.
+- Published release: [v1.2.1](https://github.com/e2jk/omarchy-aviation-metar-plugin/releases/tag/v1.2.1), version-bump commit `aa3b897`: Qt 6.12 / Omarchy 4.5–4.6+ compatibility fix, flagged by the marketplace's static compatibility check. The previous feature release was v1.2.0 (`0ef9d12`).
+- Both releases passed 233 tests with 100% line, branch, and function coverage for `Model.js`.
 - This repository is `e2jk/omarchy-aviation-metar-plugin`, default branch `master`, plugin id `metar-taf`. It is published on the Omarchy plugin marketplace.
 
 ## Architecture and behavior
@@ -19,6 +19,9 @@ Last reviewed: 2026-11-12. Maintain this concise record of durable decisions and
 - Freshness uses the observation's own time, independently of fetch success. Preserve offline retries, suspend/wake refresh, and rejection of superseded results.
 - Parse visibility from raw reports to avoid the API JSON field's lossy statute-mile buckets. Wind stays in knots and cloud heights in feet; the unit setting controls the structured temperature, visibility, and altimeter stats. API-decoded prose retains the provider's units.
 - The obsolete `showStationNameInTooltip` setting was removed in v1.2.0.
+- Qt 6.12 adds its own `Color` type that shadows the shell's palette singleton. QML must `import qs.Commons as Commons` and write `Commons.Color.*`, never bare `Color`; the bare form evaluates to undefined at runtime. Bare `Style` is still fine. The marketplace's static check flags any bare `Color.` reference.
+- `barWidget.defaultSection` is `centerEnd` (beside the clock). Omarchy ≥ 4.5 accepts it, and the shell maps a manifest's `center` to the same place anyway.
+- `/usr/bin/qmllint` on the dev machine is an old Qt 5 binary that can't parse typed functions. Use `/usr/lib/qt6/bin/qmllint`, as `scripts/run-qmllint.sh` does. `omarchy agent look plugin <dir>` renders the bar widget and reports runtime QML errors. Its Panel `... of null` errors are harness noise, because no `bar` is supplied.
 
 ## Verified API constraints
 
